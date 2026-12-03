@@ -1,0 +1,50 @@
+# Continuous Integration: runs the unit tests and the production build
+# on every push to main and on every pull request into main.
+# Render then deploys main automatically (Continuous Deployment).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    name: Unit tests and build
+    runs-on: ubuntu-latest
+
+    env:
+      CYPRESS_INSTALL_BINARY: 0
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+
+      - name: Install backend packages
+        run: npm ci
+
+      - name: Check backend files
+        run: |
+          for file in server.js $(find server config -name "*.js"); do node --check "$file"; done
+
+      - name: Install frontend packages
+        working-directory: client
+        run: npm ci
+
+      - name: Run unit tests
+        working-directory: client
+        run: npm test
+
+      - name: Build the React site
+        working-directory: client
+        run: npm run build
