@@ -42,7 +42,19 @@ const welcome = (req, res) => {
 app.get('/api', welcome)
 
 if (hasClientBuild) {
-  app.use(express.static(clientDist))
+  app.use(express.static(clientDist, {
+    // Files in /assets have a hash in their name, so the browser can keep them for a year.
+    // Images are cached for a week. index.html is always checked so new deploys show up.
+    setHeaders: (res, filePath) => {
+      if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      } else if (filePath.endsWith('.html')) {
+        res.setHeader('Cache-Control', 'no-cache')
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=604800')
+      }
+    },
+  }))
 } else {
   app.get('/', welcome)
 }

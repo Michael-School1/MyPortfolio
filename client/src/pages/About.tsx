@@ -84,6 +84,7 @@ function About() {
 
                     <img
                         src="/images/profile.jpg"
+                        decoding="async"
                         alt="Michael Kendrick"
                         className="h-full w-full object-contain"
                     />

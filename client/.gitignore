@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Test output
+cypress/videos
+cypress/screenshots
+coverage

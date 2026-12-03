@@ -83,6 +83,7 @@ function Projects() {
 
                 <img
                     src="/images/projects/keyboard-kickers.jpg"
+                    decoding="async"
                     alt="Keyboard Kickers project"
                     className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
                 />
@@ -286,6 +287,8 @@ function Projects() {
 
                  <img
                     src="/images/projects/fps-25d.jpg"
+                    decoding="async"
+                    loading="lazy"
                     alt="2.5D FPS project"
                     className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
                 />
@@ -330,6 +333,8 @@ function Projects() {
 
                 <img
                     src="/images/projects/vector-art-game.jpg"
+                    decoding="async"
+                    loading="lazy"
                     alt="Vector Art Game project"
                     className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
                 />

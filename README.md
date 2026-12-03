@@ -159,3 +159,28 @@ Suggested order: Users → Create user → Auth → Sign in → then Contacts, P
   "email": "michael@example.com", "completion": "2028-04-30",
   "description": "Centennial College, 2025 - 2028" }
 ```
+
+## Testing (Assignment 4)
+
+All test commands run from the `client` folder.
+
+| Command | What it does |
+|---|---|
+| `npm test` | Unit tests with **Vitest** and **React Testing Library** (`client/tests`) |
+| `npm run cy:open` | Opens **Cypress** to run the end-to-end tests by hand (needs `npm run dev` running) |
+| `npm run cy:run` | Runs every Cypress test against `localhost:5173` and records a video |
+| `npm run cy:live` | Runs every Cypress test against the live Render site |
+
+Cypress videos are saved in `client/cypress/videos` and screenshots in `client/cypress/screenshots`.
+
+## Performance
+
+- Pages are loaded only when opened (React `lazy` + `Suspense`), so the first page downloads less JavaScript.
+- Only the Latin Roboto font files are loaded.
+- Project images were resized to 1200 px and compressed, and images lower on the page use `loading="lazy"`.
+- Express sends long cache headers for the hashed files in `/assets` and gzip-compresses responses.
+
+## CI/CD
+
+- **CI:** `.github/workflows/ci.yml` runs the backend checks, the unit tests and the production build on every push and pull request to `main`.
+- **CD:** Render redeploys the live site automatically when `main` changes.
