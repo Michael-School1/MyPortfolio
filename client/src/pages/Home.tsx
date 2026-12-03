@@ -62,6 +62,11 @@ function Home() {
               development, and creative design.
             </p>
 
+            {/* Latest update */}
+            <p className="mt-4 max-w-xl font-mono text-xs uppercase tracking-widest text-green-400">
+              ● Latest update: now tested with Vitest and Cypress, deployed with CI/CD
+            </p>
+
 
             {/* Buttons */}
             <div className="mt-10 flex flex-wrap gap-4">
